@@ -1,0 +1,32 @@
+
+int minimumOperations(int* nums, int numsSize)
+{
+    int dp[4] = {0, 0, 0, 0};
+
+    for(int i = 0; i < numsSize; i++)
+    {
+        int a = dp[1] + (nums[i] != 1);
+
+        int b = (dp[1] < dp[2] ? dp[1] : dp[2])
+                + (nums[i] != 2);
+
+        int c = (dp[1] < dp[2] ? dp[1] : dp[2]);
+
+        c = (c < dp[3] ? c : dp[3])
+                + (nums[i] != 3);
+
+        dp[1] = a;
+        dp[2] = b;
+        dp[3] = c;
+    }
+
+    int ans = dp[1];
+
+    if(dp[2] < ans)
+        ans = dp[2];
+
+    if(dp[3] < ans)
+        ans = dp[3];
+
+    return ans;
+}
